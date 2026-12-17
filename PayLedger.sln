@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C40F8CD1-E784-4473-887C-4C3266CD7FC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.Domain", "src\PayLedger.Domain\PayLedger.Domain.csproj", "{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.Application", "src\PayLedger.Application\PayLedger.Application.csproj", "{546A0E07-1C24-4247-A8C0-0865B1402478}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.Infrastructure", "src\PayLedger.Infrastructure\PayLedger.Infrastructure.csproj", "{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.Api", "src\PayLedger.Api\PayLedger.Api.csproj", "{509A14F7-92EB-458A-907F-7894F6A37A50}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9F77B10E-39EB-4113-A801-BC3D39CF0D3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.UnitTests", "tests\PayLedger.UnitTests\PayLedger.UnitTests.csproj", "{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayLedger.IntegrationTests", "tests\PayLedger.IntegrationTests\PayLedger.IntegrationTests.csproj", "{A66B0A0A-1564-45B9-A64D-861DF4E10CC5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{546A0E07-1C24-4247-A8C0-0865B1402478}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{546A0E07-1C24-4247-A8C0-0865B1402478}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{546A0E07-1C24-4247-A8C0-0865B1402478}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{546A0E07-1C24-4247-A8C0-0865B1402478}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{509A14F7-92EB-458A-907F-7894F6A37A50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{509A14F7-92EB-458A-907F-7894F6A37A50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{509A14F7-92EB-458A-907F-7894F6A37A50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{509A14F7-92EB-458A-907F-7894F6A37A50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A66B0A0A-1564-45B9-A64D-861DF4E10CC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A66B0A0A-1564-45B9-A64D-861DF4E10CC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A66B0A0A-1564-45B9-A64D-861DF4E10CC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A66B0A0A-1564-45B9-A64D-861DF4E10CC5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3FFEAA7B-F5AB-4EFE-B5ED-23B6AA674C6D} = {C40F8CD1-E784-4473-887C-4C3266CD7FC3}
+		{546A0E07-1C24-4247-A8C0-0865B1402478} = {C40F8CD1-E784-4473-887C-4C3266CD7FC3}
+		{4A36CD43-43F7-4FB3-BB74-FD7E9BC1EDDC} = {C40F8CD1-E784-4473-887C-4C3266CD7FC3}
+		{509A14F7-92EB-458A-907F-7894F6A37A50} = {C40F8CD1-E784-4473-887C-4C3266CD7FC3}
+		{66D9E0B0-8F41-493E-B1E6-F7DEB7A3F9FB} = {9F77B10E-39EB-4113-A801-BC3D39CF0D3B}
+		{A66B0A0A-1564-45B9-A64D-861DF4E10CC5} = {9F77B10E-39EB-4113-A801-BC3D39CF0D3B}
+	EndGlobalSection
+EndGlobal
