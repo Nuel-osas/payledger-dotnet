@@ -1,0 +1,18 @@
+# PostgreSQL for running PayLedger (or its test suite) against Postgres locally.
+#   docker compose up -d
+#   Database__Provider=Postgres \
+#   ConnectionStrings__Ledger="Host=localhost;Port=5432;Database=payledger;Username=postgres;Password=postgres" \
+#   dotnet run --project src/PayLedger.Api
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres   # local development only
+      POSTGRES_DB: payledger
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
