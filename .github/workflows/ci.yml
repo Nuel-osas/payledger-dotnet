@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: build and test (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, postgres]
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build (warnings are errors)
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Migrations match the model
+        run: |
+          dotnet tool restore
+          for ctx in SqliteLedgerDbContext PostgresLedgerDbContext; do
+            dotnet ef migrations has-pending-model-changes --no-build --configuration Release \
+              --project src/PayLedger.Infrastructure --startup-project src/PayLedger.Infrastructure --context "$ctx"
+          done
+
+      - name: Test
+        env:
+          PAYLEDGER_TEST_POSTGRES: ${{ matrix.database == 'postgres' && 'Host=localhost;Port=5432;Username=postgres;Password=postgres' || '' }}
+        run: dotnet test --no-build --configuration Release --logger "console;verbosity=normal"
